@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihai Pop | Security operations and AI security</title>
+<meta name="description" content="Portfolio and online CV of Mihai Pop, Technical Support Engineer at Microsoft and MSc student, building towards security operations and AI security roles.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<section class="hero" aria-labelledby="name">
+  <h1 id="name">Mihai Pop</h1>
+  <p class="role">Security operations and AI security. Technical Support Engineer at Microsoft, MSc student.</p>
+  <p>I work in Power BI and Microsoft Fabric support, hold CompTIA Security+, and study Cybersecurity Management and Data Sovereignty at POLITEHNICA Bucharest.</p>
+  <p>On the side I self-host a multi-agent AI platform and build AI apps hardened against prompt injection. I am aiming for security operations and AI security roles.</p>
+  <div class="actions">
+    <a class="btn primary" href="Mihai-Pop-CV.pdf">Download CV (PDF)</a>
+    <a class="btn" href="https://github.com/MetaP00" rel="noopener">GitHub</a>
+    <a class="btn" href="#contact" data-mail-user="mihai.s.pop00" data-mail-domain="gmail.com">Email</a>
+    <!-- LinkedIn placeholder: add the real profile URL here once the handle exists. Not invented on purpose. -->
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="h-projects">
+  <h2 id="h-projects">Projects</h2>
+
+  <article class="card">
+    <h3>Rokhan, AI clinical study assistant</h3>
+    <dl class="facts">
+      <dt>Problem</dt>
+      <dd>An OB-GYN resident needed quick answers from clinical guidelines on her phone, with the source behind every answer.</dd>
+      <dt>Built</dt>
+      <dd>A phone-first PWA with guideline answers, a procedure logbook and spaced review, built with the Claude Agent SDK. 282 automated tests.</dd>
+      <dt>Security angle</dt>
+      <dd>Hardened against prompt injection and exfiltration. An independent review found 19 issues (2 high, 5 medium, 12 low) and all were fixed with regression tests.</dd>
+    </dl>
+    <ul class="tags" aria-label="Technologies">
+      <li>Claude Agent SDK</li><li>Node 24</li><li>PWA</li><li>Prompt injection</li><li>SSRF</li>
+    </ul>
+    <details>
+      <summary>More detail</summary>
+      <ul>
+        <li>Directed a multi-agent build: a coordinator agent split the work into specifications and implementer agents coded in parallel git worktrees.</li>
+        <li>Separate agents handled security review, phone-size browser QA and grading of a 20-question acceptance set against the source guidelines.</li>
+        <li>Defenses: link-provenance checks that refuse model-composed URLs carrying private data, SSRF protection with per-hop redirect resolution and connection pinning, and client and server blocking of Romanian patient identifiers (CNP).</li>
+        <li>Each fix has a regression test that failed before the fix. The threat model and architecture docs are published.</li>
+      </ul>
+    </details>
+    <p class="repo"><a href="https://github.com/metap00/rokhan-clinical-assistant" rel="noopener">View the repository on GitHub</a></p>
+  </article>
+
+  <article class="card">
+    <h3>Cybersecurity Morning Brief</h3>
+    <dl class="facts">
+      <dt>Problem</dt>
+      <dd>Replace a single-agent daily brief that had a third of sends empty and about 6% broken links.</dd>
+      <dt>Built</dt>
+      <dd>A self-hosted Python pipeline that turns 18 security sources (RSS and CISA KEV) into a daily fact-checked Telegram brief. 60+ tests.</dd>
+      <dt>Security angle</dt>
+      <dd>Stories are mapped to MITRE ATT&amp;CK, and a critique stage checks every sentence against its source before sending.</dd>
+    </dl>
+    <ul class="tags" aria-label="Technologies">
+      <li>Python</li><li>Claude models</li><li>MITRE ATT&amp;CK</li><li>CISA KEV</li><li>Telegram</li>
+    </ul>
+    <details>
+      <summary>More detail</summary>
+      <ul>
+        <li>Four stages across three Claude models: triage scores stories against a reader profile, writing maps each story to ATT&amp;CK, and the critique stage verifies the text.</li>
+        <li>The rewrite deduplicates across 14 days of history, ranks sources by tier and enforces word budgets. The brief also includes a quiz and streak.</li>
+      </ul>
+    </details>
+    <p class="repo"><a href="https://github.com/MetaP00/Cybersecurity_News" rel="noopener">View the repository on GitHub</a></p>
+  </article>
+
+  <article class="card">
+    <h3>Self-hosted multi-agent AI platform (OpenClaw)</h3>
+    <dl class="facts">
+      <dt>Problem</dt>
+      <dd>Run an AI-agent gateway for several users on self-hosted infrastructure.</dd>
+      <dt>Built</dt>
+      <dd>An AI-agent gateway on a hardened Linux VPS inside a private tailnet, serving several users over Telegram, WhatsApp and web.</dd>
+      <dt>Security angle</dt>
+      <dd>A least-privilege agent team with per-agent tool policies, verified with canary tests and SHA-256 artifact manifests.</dd>
+    </dl>
+    <ul class="tags" aria-label="Technologies">
+      <li>Linux</li><li>Tailscale</li><li>OWASP Agentic Top 10</li><li>MITRE ATLAS</li>
+    </ul>
+    <details>
+      <summary>More detail</summary>
+      <ul>
+        <li>Access is limited with Tailscale ACLs. The platform also runs scheduled automations and custom plugins.</li>
+        <li>The team has an orchestrator plus research, build, review and monitoring agents. I added the SHA-256 manifests around code review after finding that declared tool limits were not enforced.</li>
+        <li>Operated like production, with monitoring and alerting, upgrade and recovery runbooks and written post-incident notes.</li>
+        <li>It is the testbed for my proposed MSc project on securing self-hosted LLM agents.</li>
+      </ul>
+    </details>
+    <p class="repo">No public repository for this one.</p>
+  </article>
+</section>
+
+<section id="experience" aria-labelledby="h-exp">
+  <h2 id="h-exp">Experience</h2>
+  <div class="entry">
+    <h3>Technical Support Engineer, Microsoft</h3>
+    <p class="meta">Power BI and Microsoft Fabric · Bucharest · September 2026 to present</p>
+    <ul>
+      <li>Troubleshoot enterprise Power BI and Fabric issues: semantic models, refresh, gateways and capacities.</li>
+      <li>Resolve data-security cases: workspace roles, row-level security, tenant settings, gateway credentials and authentication.</li>
+      <li>Isolate root causes from logs and traces and escalate product defects to engineering with structured evidence.</li>
+      <li>Explain findings in plain language and keep customers updated through long escalations.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <h3>Intern, ROMATSA</h3>
+    <p class="meta">Romanian Air Traffic Services Administration · Air Traffic Management · June to September 2025</p>
+    <ul>
+      <li>Studied monitoring systems, communication protocols and redundancy design in safety-critical airspace operations.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="education" aria-labelledby="h-edu">
+  <h2 id="h-edu">Education</h2>
+  <div class="entry">
+    <h3>MSc, Cybersecurity Management and Data Sovereignty</h3>
+    <p class="meta">National University of Science and Technology POLITEHNICA Bucharest · 2026 to 2028 (expected)</p>
+  </div>
+  <div class="entry">
+    <h3>BSc, Aerospace Engineering (Aeronautical Design)</h3>
+    <p class="meta">University POLITEHNICA of Bucharest · 2022 to 2026</p>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="h-skills">
+  <h2 id="h-skills">Certifications and skills</h2>
+  <dl class="groups">
+    <dt>Certifications</dt>
+    <dd>CompTIA Security+ (SY0-701, April 2026), Microsoft SC-900, AI-900 and AZ-900 (2026)</dd>
+    <dt>Security</dt>
+    <dd>Splunk, Wireshark, Nmap, MITRE ATT&amp;CK, alert triage, incident response fundamentals, risk management</dd>
+    <dt>Microsoft and data</dt>
+    <dd>Power BI, Microsoft Fabric, DAX, Power Query, Azure fundamentals</dd>
+    <dt>Systems and code</dt>
+    <dd>Linux, Windows, Bash, Python, C++, Git, GitHub Actions</dd>
+    <dt>Networking</dt>
+    <dd>TCP/IP, DNS, DHCP, subnetting, firewalls, VPN and Tailscale, NAT</dd>
+    <dt>AI and automation</dt>
+    <dd>Claude Agent SDK, multi-agent orchestration, tool permissioning, prompt-injection defenses</dd>
+    <dt>Languages</dt>
+    <dd>Romanian (native), English (C1), French (basic)</dd>
+  </dl>
+</section>
+
+<section id="labs" aria-labelledby="h-labs">
+  <h2 id="h-labs">Labs and learning</h2>
+  <p>TryHackMe: Pre-Security and Cyber Security 101 completed, SOC Level 1 in progress (SIEM, alert triage and threat intelligence).</p>
+  <p>LetsDefend: SOC Analyst path, with simulated SOC investigations.</p>
+  <p><a href="https://github.com/metap00/cybersecurity-journey" rel="noopener">Lab writeups on GitHub</a></p>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Contact</h2>
+  <p>The best way to reach me is email.</p>
+  <p><a href="#contact" data-mail-user="mihai.s.pop00" data-mail-domain="gmail.com" data-mail-text="1">Email me</a><noscript>mihai.s.pop00 at gmail dot com</noscript></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Personal site. Views are my own and do not represent my employer.</p>
+    <p>Last updated: November 2026</p>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>
