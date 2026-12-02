@@ -6,8 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b101e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7fbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#021019" media="(prefers-color-scheme: dark)">
 <title>Mihai Pop | Security operations and AI security</title>
 <meta name="description" content="Portfolio and online CV of Mihai Pop. Aerospace engineer by training, Technical Support Engineer at Microsoft and MSc student, building towards security operations and AI security.">
 <meta name="author" content="Mihai Pop">
@@ -68,13 +68,13 @@
 <main id="main">
 
 <section class="hero" aria-labelledby="name">
-  <div class="wrap">
-    <div class="hero-head">
-      <h1 id="name" translate="no">Mihai Pop</h1>
-      <p class="lead">Aerospace engineer by training, now building towards security operations and AI&nbsp;security.</p>
-    </div>
-    <div class="hero-side">
-      <p class="intro">I work in Power&nbsp;BI and Microsoft Fabric support at Microsoft, hold CompTIA Security+, and study Cybersecurity Management and Data Sovereignty at POLITEHNICA Bucharest. On the side I self-host a multi-agent AI platform and build AI apps hardened against prompt injection.</p>
+  <div class="stage" data-scene="pending">
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <div class="wrap hero-copy">
+      <div class="hero-head">
+        <h1 id="name" translate="no">Mihai Pop</h1>
+        <p class="lead">Aerospace engineer by training, now building towards security operations and AI&nbsp;security.</p>
+      </div>
       <ul class="actions">
         <li><a class="btn btn-primary" href="Mihai-Pop-CV.pdf" type="application/pdf" download>Download CV</a></li>
         <li><a class="btn" href="#contact" data-mail-user="mihai.s.pop00" data-mail-domain="gmail.com">Email</a></li>
@@ -82,103 +82,141 @@
       </ul>
     </div>
 
-    <figure class="chart route">
-      <svg class="route-tall" viewBox="0 0 360 452" role="img" aria-labelledby="route-t-title route-t-desc">
-        <title id="route-t-title">My route into security</title>
-        <desc id="route-t-desc">A route chart. It starts with a BSc in Aerospace Engineering at POLITEHNICA Bucharest, 2022 to 2026. It passes an air traffic management internship at ROMATSA, June to September 2025, then CompTIA Security+ in April 2026 and a Technical Support Engineer role at Microsoft since September 2026. It continues through an MSc in Cybersecurity Management, 2026 to 2028, which is in progress, and heads for security operations and AI security.</desc>
-        <path class="grid" d="M72 0V452M144 0V452M216 0V452M288 0V452M0 62H360M0 134H360M0 206H360M0 278H360M0 350H360M0 422H360"/>
-        <path class="leg" pathLength="1" d="M44 404 72 328 126 262 160 188 226 132"/>
-        <path class="leg-ahead" d="M226 132 296 58"/>
-        <g class="wp wp-1">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(44 404)"/>
-          <text class="t" x="62" y="408">BSc Aerospace Engineering</text>
-          <text class="s" x="62" y="424">POLITEHNICA Bucharest, 2022 to 2026</text>
-        </g>
-        <g class="wp wp-2">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(72 328)"/>
-          <text class="t" x="90" y="332">Air traffic management intern</text>
-          <text class="s" x="90" y="348">ROMATSA, June to September 2025</text>
-        </g>
-        <g class="wp wp-3">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(126 262)"/>
-          <text class="t" x="144" y="266">CompTIA Security+</text>
-          <text class="s" x="144" y="282">SY0-701, April 2026</text>
-        </g>
-        <g class="wp wp-4">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(160 188)"/>
-          <text class="t" x="178" y="192">Technical Support Engineer</text>
-          <text class="s" x="178" y="208">Microsoft, since September 2026</text>
-        </g>
-        <g class="wp wp-5">
-          <path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z" transform="translate(226 132)"/>
-          <text class="t end" x="208" y="120">MSc Cybersecurity Management</text>
-          <text class="s end" x="208" y="136">POLITEHNICA Bucharest, 2026 to 2028</text>
-        </g>
-        <g class="wp wp-6">
-          <circle class="dest" cx="296" cy="58" r="7"/>
-          <circle class="dest-dot" cx="296" cy="58" r="2.4"/>
-          <text class="t end heading" x="276" y="44">Security operations</text>
-          <text class="t end heading" x="276" y="60">and AI security</text>
-        </g>
-        <g class="legend">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(23 28) scale(.72)"/>
-          <text class="s" x="36" y="31">Reached</text>
-          <path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z" transform="translate(23 46) scale(.72)"/>
-          <text class="s" x="36" y="49">In progress</text>
-          <circle class="dest" cx="23" cy="63" r="4.6"/>
-          <text class="s" x="36" y="67">Destination</text>
-        </g>
-      </svg>
+    <div class="route">
+      <div class="wrap">
+        <figure class="chart route-flat" aria-hidden="true">
+          <svg class="route-tall" viewBox="0 0 360 452" aria-hidden="true" focusable="false">
+            <path class="grid" d="M72 0V452M144 0V452M216 0V452M288 0V452M0 62H360M0 134H360M0 206H360M0 278H360M0 350H360M0 422H360"/>
+            <path class="leg" pathLength="1" d="M44 404 72 328 126 262 160 188 226 132"/>
+            <path class="leg-ahead" d="M226 132 296 58"/>
+            <g class="wp wp-1">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(44 404)"/>
+              <text class="t" x="62" y="408">BSc Aerospace Engineering</text>
+              <text class="s" x="62" y="424">POLITEHNICA Bucharest, 2022 to 2026</text>
+            </g>
+            <g class="wp wp-2">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(72 328)"/>
+              <text class="t" x="90" y="332">Air traffic management intern</text>
+              <text class="s" x="90" y="348">ROMATSA, June to September 2025</text>
+            </g>
+            <g class="wp wp-3">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(126 262)"/>
+              <text class="t" x="144" y="266">CompTIA Security+</text>
+              <text class="s" x="144" y="282">SY0-701, April 2026</text>
+            </g>
+            <g class="wp wp-4">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(160 188)"/>
+              <text class="t" x="178" y="192">Technical Support Engineer</text>
+              <text class="s" x="178" y="208">Microsoft, since September 2026</text>
+            </g>
+            <g class="wp wp-5">
+              <path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z" transform="translate(226 132)"/>
+              <text class="t end" x="208" y="120">MSc Cybersecurity Management</text>
+              <text class="s end" x="208" y="136">POLITEHNICA Bucharest, 2026 to 2028</text>
+            </g>
+            <g class="wp wp-6">
+              <circle class="dest" cx="296" cy="58" r="7"/>
+              <circle class="dest-dot" cx="296" cy="58" r="2.4"/>
+              <text class="t end heading" x="276" y="44">Security operations</text>
+              <text class="t end heading" x="276" y="60">and AI security</text>
+            </g>
+            <g class="legend">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(23 28) scale(.72)"/>
+              <text class="s" x="36" y="31">Reached</text>
+              <path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z" transform="translate(23 46) scale(.72)"/>
+              <text class="s" x="36" y="49">In progress</text>
+              <circle class="dest" cx="23" cy="63" r="4.6"/>
+              <text class="s" x="36" y="67">Destination</text>
+            </g>
+          </svg>
 
-      <svg class="route-wide" viewBox="0 0 960 312" role="img" aria-labelledby="route-w-title route-w-desc">
-        <title id="route-w-title">My route into security</title>
-        <desc id="route-w-desc">A route chart. It starts with a BSc in Aerospace Engineering at POLITEHNICA Bucharest, 2022 to 2026. It passes an air traffic management internship at ROMATSA, June to September 2025, then CompTIA Security+ in April 2026 and a Technical Support Engineer role at Microsoft since September 2026. It continues through an MSc in Cybersecurity Management, 2026 to 2028, which is in progress, and heads for security operations and AI security.</desc>
-        <path class="grid" d="M80 0V312M160 0V312M240 0V312M320 0V312M400 0V312M480 0V312M560 0V312M640 0V312M720 0V312M800 0V312M880 0V312M0 76H960M0 156H960M0 236H960"/>
-        <path class="leg" pathLength="1" d="M56 256 222 222 392 176 556 146 734 100"/>
-        <path class="leg-ahead" d="M734 100 904 52"/>
-        <g class="wp wp-1">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(56 256)"/>
-          <text class="t" x="49" y="281">BSc Aerospace Engineering</text>
-          <text class="s" x="49" y="297">POLITEHNICA Bucharest, 2022 to 2026</text>
-        </g>
-        <g class="wp wp-2">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(222 222)"/>
-          <text class="t" x="215" y="247">Air traffic management intern</text>
-          <text class="s" x="215" y="263">ROMATSA, June to September 2025</text>
-        </g>
-        <g class="wp wp-3">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(392 176)"/>
-          <text class="t" x="385" y="201">CompTIA Security+</text>
-          <text class="s" x="385" y="217">SY0-701, April 2026</text>
-        </g>
-        <g class="wp wp-4">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(556 146)"/>
-          <text class="t" x="549" y="171">Technical Support Engineer</text>
-          <text class="s" x="549" y="187">Microsoft, since September 2026</text>
-        </g>
-        <g class="wp wp-5">
-          <path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z" transform="translate(734 100)"/>
-          <text class="t" x="727" y="125">MSc Cybersecurity Management</text>
-          <text class="s" x="727" y="141">POLITEHNICA Bucharest, 2026 to 2028</text>
-        </g>
-        <g class="wp wp-6">
-          <circle class="dest" cx="904" cy="52" r="7"/>
-          <circle class="dest-dot" cx="904" cy="52" r="2.4"/>
-          <text class="t end heading" x="884" y="31">Security operations</text>
-          <text class="t end heading" x="884" y="47">and AI security</text>
-        </g>
-        <g class="legend">
-          <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(23 28) scale(.72)"/>
-          <text class="s" x="36" y="31">Reached</text>
-          <path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z" transform="translate(23 46) scale(.72)"/>
-          <text class="s" x="36" y="49">In progress</text>
-          <circle class="dest" cx="23" cy="63" r="4.6"/>
-          <text class="s" x="36" y="67">Destination</text>
-        </g>
-        <text class="s end origin" x="944" y="298">Bucharest, 44°26′N 26°06′E</text>
-      </svg>
-      <figcaption>My route into security, 2022 to 2028.</figcaption>
-    </figure>
+          <svg class="route-wide" viewBox="0 0 960 312" aria-hidden="true" focusable="false">
+            <path class="grid" d="M80 0V312M160 0V312M240 0V312M320 0V312M400 0V312M480 0V312M560 0V312M640 0V312M720 0V312M800 0V312M880 0V312M0 76H960M0 156H960M0 236H960"/>
+            <path class="leg" pathLength="1" d="M56 256 222 222 392 176 556 146 734 100"/>
+            <path class="leg-ahead" d="M734 100 904 52"/>
+            <g class="wp wp-1">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(56 256)"/>
+              <text class="t" x="49" y="281">BSc Aerospace Engineering</text>
+              <text class="s" x="49" y="297">POLITEHNICA Bucharest, 2022 to 2026</text>
+            </g>
+            <g class="wp wp-2">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(222 222)"/>
+              <text class="t" x="215" y="247">Air traffic management intern</text>
+              <text class="s" x="215" y="263">ROMATSA, June to September 2025</text>
+            </g>
+            <g class="wp wp-3">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(392 176)"/>
+              <text class="t" x="385" y="201">CompTIA Security+</text>
+              <text class="s" x="385" y="217">SY0-701, April 2026</text>
+            </g>
+            <g class="wp wp-4">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(556 146)"/>
+              <text class="t" x="549" y="171">Technical Support Engineer</text>
+              <text class="s" x="549" y="187">Microsoft, since September 2026</text>
+            </g>
+            <g class="wp wp-5">
+              <path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z" transform="translate(734 100)"/>
+              <text class="t" x="727" y="125">MSc Cybersecurity Management</text>
+              <text class="s" x="727" y="141">POLITEHNICA Bucharest, 2026 to 2028</text>
+            </g>
+            <g class="wp wp-6">
+              <circle class="dest" cx="904" cy="52" r="7"/>
+              <circle class="dest-dot" cx="904" cy="52" r="2.4"/>
+              <text class="t end heading" x="884" y="31">Security operations</text>
+              <text class="t end heading" x="884" y="47">and AI security</text>
+            </g>
+            <g class="legend">
+              <path class="tri" d="M0-7.8 6.8 4H-6.8Z" transform="translate(23 28) scale(.72)"/>
+              <text class="s" x="36" y="31">Reached</text>
+              <path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z" transform="translate(23 46) scale(.72)"/>
+              <text class="s" x="36" y="49">In progress</text>
+              <circle class="dest" cx="23" cy="63" r="4.6"/>
+              <text class="s" x="36" y="67">Destination</text>
+            </g>
+            <text class="s end origin" x="944" y="298">Bucharest, 44°26′N 26°06′E</text>
+          </svg>
+          <figcaption>My route into security, 2022 to 2028.</figcaption>
+        </figure>
+      </div>
+      <ol class="pts" aria-label="My route into security">
+        <li class="pt"><svg class="pt-mark" viewBox="-9 -10 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path class="tri" d="M0-7.8 6.8 4H-6.8Z"/></svg><span class="pt-label"><span class="pt-t">BSc Aerospace Engineering</span><span class="pt-s">POLITEHNICA Bucharest, 2022 to 2026</span><span class="vh"> (reached)</span></span></li>
+        <li class="pt"><svg class="pt-mark" viewBox="-9 -10 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path class="tri" d="M0-7.8 6.8 4H-6.8Z"/></svg><span class="pt-label"><span class="pt-t">Air traffic management intern</span><span class="pt-s">ROMATSA, June to September 2025</span><span class="vh"> (reached)</span></span></li>
+        <li class="pt"><svg class="pt-mark" viewBox="-9 -10 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path class="tri" d="M0-7.8 6.8 4H-6.8Z"/></svg><span class="pt-label"><span class="pt-t">CompTIA Security+</span><span class="pt-s">SY0-701, April 2026</span><span class="vh"> (reached)</span></span></li>
+        <li class="pt"><svg class="pt-mark" viewBox="-9 -10 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path class="tri" d="M0-7.8 6.8 4H-6.8Z"/></svg><span class="pt-label"><span class="pt-t">Technical Support Engineer</span><span class="pt-s">Microsoft, since September 2026</span><span class="vh"> (reached)</span></span></li>
+        <li class="pt"><svg class="pt-mark" viewBox="-9 -10 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z"/></svg><span class="pt-label"><span class="pt-t">MSc Cybersecurity Management</span><span class="pt-s">POLITEHNICA Bucharest, 2026 to 2028</span><span class="vh"> (in progress)</span></span></li>
+        <li class="pt pt-dest"><svg class="pt-mark" viewBox="-9 -9 18 18" width="18" height="18" aria-hidden="true" focusable="false"><circle class="dest" r="7"/><circle class="dest-dot" r="2.4"/></svg><span class="pt-label"><span class="pt-t">Security operations and AI&nbsp;security</span><span class="vh"> (destination)</span></span></li>
+      </ol>
+      <div class="scene-bar" hidden>
+        <ul class="scene-legend" aria-hidden="true">
+          <li><svg viewBox="-9 -10 18 18" width="13" height="13" focusable="false"><path class="tri" d="M0-7.8 6.8 4H-6.8Z"/></svg>Reached</li>
+          <li><svg viewBox="-9 -10 18 18" width="13" height="13" focusable="false"><path class="tri tri-open" d="M0-7.8 6.8 4H-6.8Z"/></svg>In progress</li>
+          <li><svg viewBox="-9 -9 18 18" width="13" height="13" focusable="false"><circle class="dest" r="6.4"/></svg>Destination</li>
+        </ul>
+        <div class="scene-controls">
+          <button class="scene-btn" type="button" data-turn="1">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path class="ico-line" d="M12 4.5 6.5 10l5.5 5.5"/></svg>
+            <span class="vh">Turn the view left</span>
+          </button>
+          <button class="scene-btn" type="button" data-turn="-1">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path class="ico-line" d="M8 4.5 13.5 10 8 15.5"/></svg>
+            <span class="vh">Turn the view right</span>
+          </button>
+          <button class="scene-btn scene-pause" type="button" data-state="playing">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path class="ico-line ico-pause" d="M7 5v10M13 5v10"/><path class="ico-play" d="M7 4.5v11l9-5.5z"/></svg>
+            <span class="vh">Pause motion</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-about">About</h2></div>
+    <div class="band-body">
+      <p class="about">I work in Power&nbsp;BI and Microsoft Fabric support at Microsoft, hold CompTIA Security+, and study Cybersecurity Management and Data Sovereignty at POLITEHNICA Bucharest. On the side I self-host a multi-agent AI platform and build AI apps hardened against prompt injection.</p>
+    </div>
   </div>
 </section>
 
@@ -207,7 +245,7 @@
           </details>
           <p class="links"><a href="https://github.com/metap00/rokhan-clinical-assistant" rel="noopener">Rokhan repository on GitHub</a></p>
         </div>
-        <figure class="chart fig-findings">
+        <figure class="chart fig-findings reveal">
           <p class="fig-title" id="findings-title">Independent security review</p>
           <table aria-labelledby="findings-title">
             <thead>
@@ -246,7 +284,7 @@
           </details>
           <p class="links"><a href="https://github.com/MetaP00/Cybersecurity_News" rel="noopener">Morning Brief repository on GitHub</a></p>
         </div>
-        <figure class="chart fig-pipeline">
+        <figure class="chart fig-pipeline reveal">
           <ol>
             <li><span class="step">Collect</span><span class="who">code</span><span class="note">17&nbsp;feeds and the CISA&nbsp;KEV catalog</span></li>
             <li><span class="step">Triage</span><span class="who">Claude Haiku</span><span class="note">Scores each story against a reader profile</span></li>
@@ -278,21 +316,21 @@
           </details>
           <p class="links quiet">No public repository for this one.</p>
         </div>
-        <figure class="chart fig-topology">
+        <figure class="chart fig-topology reveal">
           <svg viewBox="0 0 360 318" role="img" aria-labelledby="topo-title topo-desc">
             <title id="topo-title">Platform layout</title>
             <desc id="topo-desc">Telegram, WhatsApp and web reach one gateway on a hardened Linux VPS inside a private tailnet. The gateway hands work to an orchestrator, which directs four specialist agents: research, build, review and monitoring. Each agent has its own tool policy.</desc>
             <g class="node"><rect x="16" y="14" width="96" height="30" rx="15"/><text class="s mid ink" x="64" y="33">Telegram</text></g>
             <g class="node"><rect x="132" y="14" width="96" height="30" rx="15"/><text class="s mid ink" x="180" y="33">WhatsApp</text></g>
             <g class="node"><rect x="248" y="14" width="96" height="30" rx="15"/><text class="s mid ink" x="296" y="33">Web</text></g>
-            <path class="wire" d="M64 44V60H296V44M180 44V60"/>
+            <path class="wire draw w1" pathLength="1" d="M64 44V60H296V44M180 44V60"/>
             <rect class="boundary" x="8" y="76" width="344" height="234"/>
             <text class="s" x="20" y="96">Private tailnet</text>
-            <path class="leg" d="M180 60V112"/>
+            <path class="leg draw w2" pathLength="1" d="M180 60V112"/>
             <g class="node"><rect x="104" y="112" width="152" height="40"/><text class="t mid" x="180" y="130">Gateway</text><text class="s mid" x="180" y="145">Hardened Linux VPS</text></g>
-            <path class="leg" d="M180 152V180"/>
+            <path class="leg draw w3" pathLength="1" d="M180 152V180"/>
             <g class="node"><rect x="104" y="180" width="152" height="30"/><text class="t mid" x="180" y="200">Orchestrator</text></g>
-            <path class="wire" d="M180 210V230M55 248V230H305V248M138 230V248M222 230V248"/>
+            <path class="wire draw w4" pathLength="1" d="M180 210V230M55 248V230H305V248M138 230V248M222 230V248"/>
             <g class="node"><rect x="18" y="248" width="74" height="30"/><text class="s mid ink" x="55" y="267">Research</text></g>
             <g class="node"><rect x="101" y="248" width="74" height="30"/><text class="s mid ink" x="138" y="267">Build</text></g>
             <g class="node"><rect x="185" y="248" width="74" height="30"/><text class="s mid ink" x="222" y="267">Review</text></g>
@@ -418,10 +456,11 @@
 <footer>
   <div class="wrap">
     <p>Personal site. Views are my own and do not represent my employer.</p>
-    <p>Built with plain HTML and CSS and two small scripts. No trackers, no cookies, no third-party requests. <a href="https://github.com/metap00/personal-site" rel="noopener">Source on GitHub</a></p>
-    <p>Last updated: November 2026</p>
+    <p>Plain HTML, CSS and JavaScript with no libraries, 3D route included. No trackers, no cookies, no third-party requests. <a href="https://github.com/metap00/personal-site" rel="noopener">Source on GitHub</a></p>
+    <p>Last updated: December 2026</p>
   </div>
 </footer>
 <script src="site.js" defer></script>
+<script src="scene.js" defer></script>
 </body>
 </html>

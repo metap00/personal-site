@@ -15,7 +15,7 @@
   }
 
   // 2. Theme toggle. No saved choice means "follow the system".
-  var PAPER = { light: "#f9fafc", dark: "#0b101e" };
+  var PAPER = { light: "#f7fbfc", dark: "#021019" }; // the page color of each theme, for the browser's own bars
   var toggle = document.querySelector(".theme-toggle");
   var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   var canSwitch = !!(window.CSS && CSS.supports && CSS.supports("color", "light-dark(#000, #fff)"));
@@ -68,6 +68,12 @@
       });
     };
     if (document.startViewTransition && !reduce) {
+      // Where the change spreads from, and how far it has to reach.
+      var box = toggle.getBoundingClientRect();
+      var cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+      root.style.setProperty("--spread-x", cx + "px");
+      root.style.setProperty("--spread-y", cy + "px");
+      root.style.setProperty("--spread-r", Math.ceil(Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy))) + "px");
       document.startViewTransition(function () {
         apply(next);
       }).finished.then(done, done);
@@ -91,7 +97,53 @@
     sync();
   }
 
-  // 3. Print: open the "More detail" sections on paper, then put them back.
+  // 3. Figures draw themselves once, the first time they scroll into view.
+  var figures = document.querySelectorAll(".reveal");
+  if (figures.length && window.IntersectionObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.add("anim");
+    var seen = new IntersectionObserver(function (entries) {
+      for (var n = 0; n < entries.length; n++) {
+        if (entries[n].isIntersecting) {
+          entries[n].target.classList.add("is-in");
+          seen.unobserve(entries[n].target);
+        }
+      }
+    }, { threshold: 0.45 });
+    for (var f = 0; f < figures.length; f++) seen.observe(figures[f]);
+  }
+
+  // 4. More motion below the route (root class "more"): section rules draw in once,
+  // and the navigation shows which section is on screen.
+  var bands = document.querySelectorAll(".band");
+  if (root.classList.contains("more") && bands.length && window.IntersectionObserver) {
+    if (root.classList.contains("anim")) {
+      var ruled = new IntersectionObserver(function (entries) {
+        for (var n = 0; n < entries.length; n++) {
+          if (entries[n].isIntersecting) {
+            entries[n].target.classList.add("is-in");
+            ruled.unobserve(entries[n].target);
+          }
+        }
+      }, { rootMargin: "0px 0px -8% 0px" });
+      for (var b = 0; b < bands.length; b++) ruled.observe(bands[b]);
+    }
+    // Sections without their own link count towards the one before them.
+    var OWNER = { education: "experience", labs: "skills" };
+    var onScreen = {};
+    var spy = new IntersectionObserver(function (entries) {
+      var n, current = null;
+      for (n = 0; n < entries.length; n++) onScreen[entries[n].target.id] = entries[n].isIntersecting;
+      for (n = 0; n < bands.length; n++) if (onScreen[bands[n].id]) current = OWNER[bands[n].id] || bands[n].id;
+      var links = document.querySelectorAll(".masthead nav a");
+      for (n = 0; n < links.length; n++) {
+        if (links[n].getAttribute("href") === "#" + current) links[n].setAttribute("aria-current", "location");
+        else links[n].removeAttribute("aria-current");
+      }
+    }, { rootMargin: "-38% 0px -58% 0px" });
+    for (var s = 0; s < bands.length; s++) spy.observe(bands[s]);
+  }
+
+  // 5. Print: open the "More detail" sections on paper, then put them back.
   var openedForPrint = [];
   window.addEventListener("beforeprint", function () {
     var closed = document.querySelectorAll("details:not([open])");

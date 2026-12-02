@@ -41,12 +41,17 @@ const pdf = opt('pdf', null);
 const tabs = Number(opt('tab', 0));
 const click = opt('click', null);
 const axDump = !!opt('ax', false);
+const initScript = opt('init', null);
+const block = opt('block', null);
 
 const profile = mkdtempSync(join(tmpdir(), 'shot-chrome-'));
 const chrome = spawn('google-chrome', [
   '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
   '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--hide-scrollbars',
-  '--disable-background-networking', '--disable-sync', '--mute-audio', 'about:blank',
+  '--disable-background-networking', '--disable-sync', '--mute-audio',
+  // Explicit software GL: the automatic fallback leaves part of a scrolled WebGL canvas black in screenshots.
+  '--enable-unsafe-swiftshader', '--use-angle=swiftshader',
+  ...(process.env.CHROME_FLAGS ? process.env.CHROME_FLAGS.split(' ').filter(Boolean) : []), 'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] });
 
 const cleanup = () => { try { chrome.kill('SIGKILL'); } catch {} try { rmSync(profile, { recursive: true, force: true }); } catch {} };
@@ -106,6 +111,7 @@ listeners.push((msg) => {
 });
 
 await S('Page.enable'); await S('Runtime.enable'); await S('Log.enable'); await S('Network.enable');
+if (block) await S('Network.setBlockedURLs', { urls: String(block).split(',') });
 await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile });
 const features = [];
 if (scheme) features.push({ name: 'prefers-color-scheme', value: scheme });
@@ -113,6 +119,7 @@ if (reduced) features.push({ name: 'prefers-reduced-motion', value: 'reduce' });
 if (features.length) await S('Emulation.setEmulatedMedia', { features });
 if (mobile) await S('Emulation.setTouchEmulationEnabled', { enabled: true });
 if (noJs) await S('Emulation.setScriptExecutionDisabled', { value: true });
+if (initScript) await S('Page.addScriptToEvaluateOnNewDocument', { source: String(initScript) });
 
 const loaded = () => new Promise((resolve) => {
   const l = (msg) => { if (msg.sessionId === sessionId && msg.method === 'Page.loadEventFired') { listeners.splice(listeners.indexOf(l), 1); resolve(); } };
