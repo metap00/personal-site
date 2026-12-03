@@ -4,6 +4,7 @@
 //   node shot.mjs --url URL --out out.png [--width 390] [--height 844] [--dpr 2] [--mobile]
 //                 [--scheme dark|light] [--reduced-motion] [--wait 800] [--full] [--tiles]
 //                 [--eval "expression"] [--storage key=value] [--scroll-to selector]
+//                 [--media print]
 // --full   one image of the whole page (can be very tall)
 // --tiles  viewport-high slices of the whole page: out-01.png, out-02.png ...
 // Prints console errors, failed requests and the --eval result as JSON on stdout.
@@ -43,6 +44,7 @@ const click = opt('click', null);
 const axDump = !!opt('ax', false);
 const initScript = opt('init', null);
 const block = opt('block', null);
+const media = opt('media', null); // 'print' lays the page out with its print styles
 
 const profile = mkdtempSync(join(tmpdir(), 'shot-chrome-'));
 const chrome = spawn('google-chrome', [
@@ -116,7 +118,7 @@ await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor
 const features = [];
 if (scheme) features.push({ name: 'prefers-color-scheme', value: scheme });
 if (reduced) features.push({ name: 'prefers-reduced-motion', value: 'reduce' });
-if (features.length) await S('Emulation.setEmulatedMedia', { features });
+if (features.length || media) await S('Emulation.setEmulatedMedia', { media: media || '', features });
 if (mobile) await S('Emulation.setTouchEmulationEnabled', { enabled: true });
 if (noJs) await S('Emulation.setScriptExecutionDisabled', { value: true });
 if (initScript) await S('Page.addScriptToEvaluateOnNewDocument', { source: String(initScript) });
